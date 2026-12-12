@@ -10,7 +10,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 load_dotenv(find_dotenv())
 
-MODEL_NAME = os.getenv("OPENAI_MODEL", "gpt-5-mini")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 FAKE_RESPONSE = (
     "A state graph is a program whose steps are nodes connected by edges. "
     "Your data flows through the graph as state, and edges decide what runs next."
@@ -19,8 +19,8 @@ QUESTION = "Explain what a state graph is in two sentences."
 
 
 def get_model(fake_responses: list[str] | None = None) -> BaseChatModel:
-    if os.getenv("OPENAI_API_KEY"):
-        return init_chat_model(MODEL_NAME, model_provider="openai", temperature=0)
+    if os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"):
+        return init_chat_model(MODEL_NAME, model_provider="google_genai", temperature=0)
     return FakeListChatModel(responses=fake_responses or [FAKE_RESPONSE])
 
 

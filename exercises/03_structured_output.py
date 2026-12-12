@@ -26,7 +26,7 @@ from pydantic import BaseModel
 
 load_dotenv(find_dotenv())
 
-MODEL_NAME = os.getenv("OPENAI_MODEL", "gpt-5-mini")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
 NOTES = (
     "Ada: ship Module 0 exercises by Friday (high priority). "
@@ -72,8 +72,8 @@ class ActionItems(BaseModel):
 
 
 def get_model() -> BaseChatModel:
-    if os.getenv("OPENAI_API_KEY"):
-        return init_chat_model(MODEL_NAME, model_provider="openai", temperature=0)
+    if os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"):
+        return init_chat_model(MODEL_NAME, model_provider="google_genai", temperature=0)
     return FakeListChatModel(responses=[FAKE_JSON])
 
 

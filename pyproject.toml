@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "langchain",
-    "langchain-openai",
+    "langchain-google-genai",
     "langgraph",
     "pydantic",
     "python-dotenv",

@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 
 load_dotenv(find_dotenv())
 
-MODEL_NAME = os.getenv("OPENAI_MODEL", "gpt-5-mini")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
 NOTES = (
     "Ada: ship Module 0 exercises by Friday (high priority). "
@@ -65,8 +65,8 @@ class ActionItems(BaseModel):
 
 
 def get_model() -> BaseChatModel:
-    if os.getenv("OPENAI_API_KEY"):
-        return init_chat_model(MODEL_NAME, model_provider="openai", temperature=0)
+    if os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"):
+        return init_chat_model(MODEL_NAME, model_provider="google_genai", temperature=0)
     return FakeListChatModel(responses=[FAKE_JSON])
 
 
@@ -106,11 +106,11 @@ def main() -> None:
     print("Parser path:")
     print_items(extract_action_items(NOTES))
 
-    if os.getenv("OPENAI_API_KEY"):
+    if os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"):
         print("\nProvider-enforced path (with_structured_output):")
         print_items(extract_action_items_structured(NOTES, get_model()))
     else:
-        print("\n(with_structured_output path shown live only — set OPENAI_API_KEY to run it)")
+        print("\n(with_structured_output path shown live only — set GOOGLE_API_KEY to run it)")
 
 
 if __name__ == "__main__":

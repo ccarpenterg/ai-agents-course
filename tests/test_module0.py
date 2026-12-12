@@ -1,4 +1,8 @@
-"""Smoke tests for Module 0 solutions (offline, fake models only)."""
+"""Smoke tests for Module 0 solutions.
+
+Everything runs offline: fake models for behavior, and a dummy API key
+(constructor only, no network) for the Gemini factory test.
+"""
 
 import importlib.util
 from pathlib import Path
@@ -61,3 +65,24 @@ def test_extract_action_items_with_fake():
 def test_priority_pattern_is_enforced():
     with pytest.raises(ValidationError):
         sol03.ActionItem(title="Mystery task", priority="urgent")
+
+
+def test_get_model_builds_gemini_when_key_present(monkeypatch):
+    from langchain_google_genai import ChatGoogleGenerativeAI
+
+    # Either env var works: GOOGLE_API_KEY canonical, GEMINI_API_KEY alias.
+    for var in ("GOOGLE_API_KEY", "GEMINI_API_KEY"):
+        monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+        monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+        monkeypatch.setenv(var, "dummy-key-constructor-only")
+        monkeypatch.setenv("GEMINI_MODEL", "gemini-3.8-flash")
+        fresh = load_module(f"sol02_{var}", "solutions/02_chat_models.py")
+        model = fresh.get_model()
+        assert isinstance(model, ChatGoogleGenerativeAI)
+        assert model.model == "gemini-3.8-flash"
+
+
+def test_get_model_falls_back_to_fake_without_key(monkeypatch):
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert isinstance(sol02.get_model(), FakeListChatModel)

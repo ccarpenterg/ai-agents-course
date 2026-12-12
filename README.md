@@ -11,15 +11,15 @@ do the exercise → compare with the solution.
 
 - Python 3.12+ (the project pins `>=3.12,<3.14`; `uv` will provide an interpreter)
 - Comfort with functions, classes, and virtual environments
-- An OpenAI API key for live examples (every Module 0 notebook/exercise also
-  runs offline with a fake model if no key is set)
+- A Google AI Studio API key for live Gemini examples (every Module 0
+  notebook/exercise also runs offline with a fake model if no key is set)
 
 ## Setup
 
 ```bash
 uv sync                          # core environment (LangChain, LangGraph)
 uv sync --group notebooks        # + Jupyter kernel support for the notebooks
-cp .env.example .env             # then add your OPENAI_API_KEY
+cp .env.example .env             # then add your GOOGLE_API_KEY
 ```
 
 Open any notebook in VS Code and select the `.venv` kernel
@@ -47,11 +47,13 @@ Open any notebook in VS Code and select the `.venv` kernel
 ## Conventions
 
 - **Model access:** examples call `init_chat_model(...)` with the model name
-  from `OPENAI_MODEL` (default `gpt-5-mini`). Swap providers by changing the
-  env var and provider argument — the course defaults to OpenAI.
-- **Offline fallback:** with no `OPENAI_API_KEY`, `get_model()` returns
-  LangChain's `FakeListChatModel` with canned responses. Every notebook and
-  solution runs key-free; lectures point out where behavior differs live.
+  from `GEMINI_MODEL` (default `gemini-3.8-flash`) and
+  `model_provider="google_genai"` — the course defaults to Gemini.
+  `GOOGLE_API_KEY` is the canonical key env var (`GEMINI_API_KEY` is also
+  recognized). Swap providers by changing the env vars and provider argument.
+- **Offline fallback:** with no Google key, `get_model()` returns LangChain's
+  `FakeListChatModel` with canned responses. Every notebook and solution runs
+  key-free; lectures point out where behavior differs live.
 - **Costs:** live demos use temperature 0 and short prompts. Control-flow
   lessons later use fake models so you are not paying to test graph logic.
 - **Outputs:** notebook outputs are stripped. Run a cell to see its result;

@@ -24,7 +24,7 @@ requires-python = ">=3.12,<3.14"   # capped: avoid bleeding-edge interpreters
 [project]
 dependencies = [
     "langchain",
-    "langchain-openai",
+    "langchain-google-genai",
     "langgraph",
     "pydantic",
     "python-dotenv",
@@ -62,8 +62,8 @@ through `uv run ...` or with `.venv` activated — never the system Python.
 
 ```bash
 # .env  (gitignored — see .gitignore)
-OPENAI_API_KEY=sk-...
-OPENAI_MODEL=gpt-5-mini
+GOOGLE_API_KEY=your-google-ai-studio-key
+GEMINI_MODEL=gemini-3.8-flash
 ```
 
 Three rules that will save you pain in production later:
@@ -74,14 +74,17 @@ Three rules that will save you pain in production later:
 2. **`.env` is gitignored** from the first commit. Check with `git status`
    before your first commit; a leaked key is a leaked bill.
 3. **Print presence, never value.** Debugging scripts report
-   `OPENAI_API_KEY set: True` — not the key. You will see this pattern in
+   `GOOGLE_API_KEY set: True` — not the key. You will see this pattern in
    every setup cell of this course.
 
-The model name is also configuration (`OPENAI_MODEL`), not a literal buried
-in code. The course default is a cheap mini model; change it to any chat
-model your account can access. Provider swaps use LangChain's
+The model name is also configuration (`GEMINI_MODEL`), not a literal buried
+in code. The course default is a Flash-tier Gemini model
+(`gemini-3.8-flash`); change `GEMINI_MODEL` to any Gemini chat model your key
+can access. Provider swaps use LangChain's
 `init_chat_model(model, model_provider=...)` — you'll write that in the next
-lesson.
+lesson. (Google's libraries accept either `GOOGLE_API_KEY` or its alias
+`GEMINI_API_KEY`; the course standardizes on `GOOGLE_API_KEY`, and the
+`get_model()` helpers check both.)
 
 ## Kernels: making notebooks use *this* environment
 
@@ -116,8 +119,8 @@ Expected shape of the output (values will vary):
 
 ```text
 Python:        3.13.x (>=3.12 required)
-OPENAI_API_KEY present: True/False
-OPENAI_MODEL:  gpt-5-mini
+GOOGLE_API_KEY present: True/False
+GEMINI_MODEL:  gemini-3.8-flash
 langchain:     1.x
 langgraph:     1.x
 pydantic:      2.x

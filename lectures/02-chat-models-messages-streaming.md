@@ -50,15 +50,16 @@ import os
 from langchain.chat_models import init_chat_model
 
 model = init_chat_model(
-    os.getenv("OPENAI_MODEL", "gpt-5-mini"),
-    model_provider="openai",
+    os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
+    model_provider="google_genai",
     temperature=0,
 )
 ```
 
 - **Provider-agnostic constructor.** `init_chat_model` returns the concrete
-  provider class (`ChatOpenAI` here). Changing provider later is a
-  constructor-argument change, not a rewrite — the course defaults to OpenAI.
+  provider class (`ChatGoogleGenerativeAI` here). Changing provider later is a
+  constructor-argument change, not a rewrite — the course defaults to Gemini
+  (`model_provider="google_genai"`).
 - **Configuration via env.** Model name and key never appear as literals in
   code (Lesson 01), which is what makes the same exercise runnable for every
   learner.
@@ -67,14 +68,15 @@ model = init_chat_model(
 
 ## The offline fallback you'll see everywhere
 
-With no `OPENAI_API_KEY`, course code swaps in a fake:
+With no `GOOGLE_API_KEY` (or its `GEMINI_API_KEY` alias — Google's libraries
+accept either), course code swaps in a fake:
 
 ```python
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
 
 def get_model(fake_responses=None):
-    if os.getenv("OPENAI_API_KEY"):
-        return init_chat_model(MODEL_NAME, model_provider="openai", temperature=0)
+    if os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"):
+        return init_chat_model(MODEL_NAME, model_provider="google_genai", temperature=0)
     return FakeListChatModel(responses=fake_responses or ["(fake response)"])
 ```
 
