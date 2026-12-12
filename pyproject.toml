@@ -1,0 +1,42 @@
+[project]
+name = "ai-agents-course"
+version = "0.1.0"
+description = "AI agents course based on LangChain and LangGraph, with a CrewAI comparison module."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "langchain",
+    "langchain-openai",
+    "langgraph",
+    "pydantic",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+notebooks = [
+    "ipykernel",
+    "nbconvert",
+    "nbformat",
+]
+# Added in the CrewAI module (Module 4); kept separate so its dependency
+# tree does not affect the core LangChain/LangGraph environment.
+crewai = [
+    "crewai",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
