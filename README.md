@@ -30,7 +30,7 @@ Open any notebook in VS Code and select the `.venv` kernel
 | Module | Topics | Status |
 |---|---|---|
 | 0. Foundations | Setup, chat models/messages/streaming, prompts & structured output | ✅ Built |
-| 1. LangChain core | LCEL runnables, tools & the manual tool-calling loop, embeddings/vector stores, RAG, built-in agent, context/memory strategies | Planned |
+| 1. LangChain core | LCEL runnables, tools & the manual tool-calling loop, embeddings/vector stores, RAG, built-in agent, context/memory strategies | ✅ Built |
 | 2. LangGraph core | State/nodes/edges, tool-calling agent, routing/loops/retries, checkpointing, human-in-the-loop, streaming/async, subgraphs | Planned |
 | 3. Advanced patterns | Supervisor/router multi-agent, specialists & handoffs, reflection loops, long-term memory, replay/durability | Planned |
 | 4. CrewAI in comparison | Sequential crews, custom tools & structured outputs, hierarchical crews; when to choose CrewAI vs LangGraph | Planned |
@@ -43,6 +43,19 @@ Open any notebook in VS Code and select the `.venv` kernel
 | 1 | [Setup & environment](lectures/01-setup-and-environment.md) | [notebooks/01-setup-check.ipynb](notebooks/01-setup-check.ipynb) | [exercises/01_setup.py](exercises/01_setup.py) | [solutions/01_setup.py](solutions/01_setup.py) |
 | 2 | [Chat models, messages & streaming](lectures/02-chat-models-messages-streaming.md) | [notebooks/02-chat-models.ipynb](notebooks/02-chat-models.ipynb) | [exercises/02_chat_models.py](exercises/02_chat_models.py) | [solutions/02_chat_models.py](solutions/02_chat_models.py) |
 | 3 | [Prompts & structured output](lectures/03-prompts-and-structured-output.md) | [notebooks/03-prompts-and-structured-output.ipynb](notebooks/03-prompts-and-structured-output.ipynb) | [exercises/03_structured_output.py](exercises/03_structured_output.py) | [solutions/03_structured_output.py](solutions/03_structured_output.py) |
+
+## Module 1 — LangChain core
+
+Sample documents for the embeddings/RAG lessons live in [`data/course-docs/`](data/course-docs/).
+
+| # | Lecture | Notebook | Exercise | Solution |
+|---|---|---|---|---|
+| 4 | [LCEL runnables](lectures/04-lcel-runnables.md) | [notebooks/04-lcel.ipynb](notebooks/04-lcel.ipynb) | [exercises/04_lcel.py](exercises/04_lcel.py) | [solutions/04_lcel.py](solutions/04_lcel.py) |
+| 5 | [Tools & manual tool-calling loop](lectures/05-tools-and-tool-calling.md) | [notebooks/05-tools.ipynb](notebooks/05-tools.ipynb) | [exercises/05_tools.py](exercises/05_tools.py) | [solutions/05_tools.py](solutions/05_tools.py) |
+| 6 | [Embeddings & vector stores](lectures/06-embeddings-vector-stores.md) | [notebooks/06-embeddings.ipynb](notebooks/06-embeddings.ipynb) | [exercises/06_embeddings.py](exercises/06_embeddings.py) | [solutions/06_embeddings.py](solutions/06_embeddings.py) |
+| 7 | [RAG pipeline](lectures/07-rag-pipeline.md) | [notebooks/07-rag.ipynb](notebooks/07-rag.ipynb) | [exercises/07_rag.py](exercises/07_rag.py) | [solutions/07_rag.py](solutions/07_rag.py) |
+| 8 | [Built-in agent](lectures/08-built-in-agent.md) | [notebooks/08-built-in-agent.ipynb](notebooks/08-built-in-agent.ipynb) | [exercises/08_built_in_agent.py](exercises/08_built_in_agent.py) | [solutions/08_built_in_agent.py](solutions/08_built_in_agent.py) |
+| 9 | [Context & memory strategies](lectures/09-context-memory.md) | [notebooks/09-context-memory.ipynb](notebooks/09-context-memory.ipynb) | [exercises/09_context_memory.py](exercises/09_context_memory.py) | [solutions/09_context_memory.py](solutions/09_context_memory.py) |
 
 ## Conventions
 

@@ -7,7 +7,9 @@ requires-python = ">=3.12,<3.14"
 dependencies = [
     "langchain",
     "langchain-google-genai",
+    "langchain-text-splitters",
     "langgraph",
+    "numpy",
     "pydantic",
     "python-dotenv",
 ]
