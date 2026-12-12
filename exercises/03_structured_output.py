@@ -73,7 +73,7 @@ class ActionItems(BaseModel):
 
 def get_model() -> BaseChatModel:
     if os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"):
-        return init_chat_model(MODEL_NAME, model_provider="google_genai", temperature=0)
+        return init_chat_model(MODEL_NAME, model_provider="google_genai")
     return FakeListChatModel(responses=[FAKE_JSON])
 
 

@@ -6,6 +6,7 @@ Everything runs offline: fake models for behavior, and a dummy API key
 
 import importlib.util
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
@@ -47,6 +48,33 @@ def test_stream_answer_assembles(capsys):
     result = sol02.stream_answer("Anything?", model=fake)
     assert result == "Streamed text."
     assert "Streamed text." in capsys.readouterr().out
+
+
+def test_content_to_text_normalizes_blocks():
+    to_text = sol02.content_to_text
+    assert to_text("plain") == "plain"
+    assert to_text([{"type": "text", "text": "Hel"}, {"type": "text", "text": "lo"}]) == "Hello"
+    mixed = ["a", {"type": "other", "text": "ignored"}, {"type": "output_text", "text": "b"}]
+    assert to_text(mixed) == "ab"
+
+    class Block:
+        type = "text"
+        text = "obj"
+
+    assert to_text([Block()]) == "obj"
+    assert to_text(None) == ""
+
+
+def test_stream_answer_handles_block_chunks(capsys):
+    # Gemini streams chunks whose .content is a list of text blocks.
+    class StubModel:
+        def stream(self, messages):
+            yield SimpleNamespace(content=[{"type": "text", "text": "Hel"}])
+            yield SimpleNamespace(content=[{"type": "text", "text": "lo"}])
+
+    result = sol02.stream_answer("Anything?", model=StubModel())
+    assert result == "Hello"
+    assert "Hello" in capsys.readouterr().out
 
 
 def test_extract_action_items_with_fake():

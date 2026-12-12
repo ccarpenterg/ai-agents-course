@@ -100,9 +100,10 @@ LLM APIs bill per token, per call. Three habits this course uses everywhere:
 
 - **Cheap model by default.** Control-flow and formatting lessons don't need
   a frontier model. Treat the expensive model as a deliberate upgrade.
-- **Temperature 0 for demos and extraction.** Less sampling variance, more
-  reproducible outputs (not *deterministic* — providers don't guarantee
-  that — but close enough to teach with).
+- **Low-variance settings for demos/extraction.** The default Gemini model
+  uses fixed sampling defaults (it ignores `temperature` — passing it only
+  earns a warning), which keeps outputs reproducible enough to teach with
+  (not *deterministic* — providers don't guarantee that).
 - **Fake models for logic tests.** `FakeListChatModel` returns canned
   responses with zero API spend. From Module 2 onward, most graph/control
   flow is exercised against fakes; real calls are reserved for where model

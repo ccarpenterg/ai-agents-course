@@ -52,7 +52,6 @@ from langchain.chat_models import init_chat_model
 model = init_chat_model(
     os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
     model_provider="google_genai",
-    temperature=0,
 )
 ```
 
@@ -63,8 +62,11 @@ model = init_chat_model(
 - **Configuration via env.** Model name and key never appear as literals in
   code (Lesson 01), which is what makes the same exercise runnable for every
   learner.
-- **`temperature=0`** for teaching/extraction: minimal sampling variance.
-  Raise it deliberately when you *want* variety (brainstorming, generation).
+- **Sampling parameters are model-specific.** `temperature=0` is the usual pin
+  for teaching/extraction — but `gemini-3.8-flash` uses fixed sampling defaults
+  and *ignores* `temperature` (passing it earns a `UserWarning`), so the course
+  helpers omit it for the default model. Add it back deliberately if you swap
+  to a model that accepts it and want the variance control.
 
 ## The offline fallback you'll see everywhere
 
@@ -76,7 +78,7 @@ from langchain_core.language_models.fake_chat_models import FakeListChatModel
 
 def get_model(fake_responses=None):
     if os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"):
-        return init_chat_model(MODEL_NAME, model_provider="google_genai", temperature=0)
+        return init_chat_model(MODEL_NAME, model_provider="google_genai")
     return FakeListChatModel(responses=fake_responses or ["(fake response)"])
 ```
 
@@ -86,20 +88,51 @@ streaming handling) rather than the model's behavior. Note the fake streams
 character-by-character; a live model streams token chunks. Your accumulation
 code must not care.
 
+### Reading text out of a message
+
+A provider difference that bites everyone once: `response.content` is **not
+always a string**. Gemini returns a list of content blocks — streaming chunks
+included:
+
+```python
+[{"type": "text", "text": "Hello,", "index": 0}]
+```
+
+`str(content)` on that yields Python repr garbage, and an
+`isinstance(content, str)` guard silently discards every chunk (empty
+stream, no error). Normalize through one small helper everywhere:
+
+```python
+def content_to_text(content) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and block.get("type") in ("text", "output_text"):
+                parts.append(block.get("text", ""))
+            elif getattr(block, "type", None) in ("text", "output_text"):
+                parts.append(getattr(block, "text", ""))
+        return "".join(parts)
+    return ""
+```
+
 ## Streaming: render as it arrives
 
 ```python
 full = ""
 for chunk in model.stream(messages):
-    text = chunk.content if isinstance(chunk.content, str) else ""
+    text = content_to_text(chunk.content)
     full += text
     print(text, end="", flush=True)
 ```
 
-- `stream(...)` yields `AIMessageChunk`s; concatenate `.content` to rebuild
-  the full reply (keep the accumulated text — you'll often need it whole).
-- Some providers emit non-string content parts (e.g. structured blocks);
-  the `isinstance` guard keeps accumulation robust.
+- `stream(...)` yields `AIMessageChunk`s; concatenate
+  `content_to_text(chunk.content)` to rebuild the full reply (keep the
+  accumulated text — you'll often need it whole). Accumulation must tolerate
+  Gemini's text blocks, not just plain strings.
 - `astream(...)` is the async twin (`async for chunk in model.astream(...)`).
   Module 2 uses streaming modes properly; here just know both exist and are
   drop-in at call sites.
@@ -122,8 +155,9 @@ learning:
 - **One giant system prompt.** System messages set *constraints and persona*;
   per-request instructions belong in the human message (or a template —
   next lesson).
-- **Debugging with temperature 1.** You'll chase variance that isn't a bug.
-  Pin 0 while learning behavior; loosen later on purpose.
+- **Debugging against high sampling variance.** You'll chase randomness that
+  isn't a bug. Learn behavior at low-variance settings first (the default
+  Gemini model's sampling is fixed by the model); loosen deliberately later.
 
 ## Checkpoint questions
 

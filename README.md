@@ -54,8 +54,9 @@ Open any notebook in VS Code and select the `.venv` kernel
 - **Offline fallback:** with no Google key, `get_model()` returns LangChain's
   `FakeListChatModel` with canned responses. Every notebook and solution runs
   key-free; lectures point out where behavior differs live.
-- **Costs:** live demos use temperature 0 and short prompts. Control-flow
-  lessons later use fake models so you are not paying to test graph logic.
+- **Costs:** live demos use short prompts (the default Gemini model uses
+  fixed sampling defaults). Control-flow lessons later use fake models so
+  you are not paying to test graph logic.
 - **Outputs:** notebook outputs are stripped. Run a cell to see its result;
   the lecture states what to expect.
 
