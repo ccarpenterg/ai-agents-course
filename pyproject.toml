@@ -19,8 +19,10 @@ dev = [
 ]
 notebooks = [
     "ipykernel",
+    "jupyterlab",
     "nbconvert",
     "nbformat",
+    "notebook",
 ]
 # Added in the CrewAI module (Module 4); kept separate so its dependency
 # tree does not affect the core LangChain/LangGraph environment.
